@@ -110,6 +110,22 @@ const payment = await wallet.createX402Payment({
 });
 ```
 
+<Info>
+  To test the automatic flow on mainnet, connect a live wallet with at least
+  $0.002 USDC on Base and run:
+
+  ```typescript
+  const liveResult = await wallet.x402Fetch({
+    url: "https://api.utilia.ink/base/v1/fees/priority",
+    method: "GET",
+    preferredChain: "base",
+  });
+  ```
+
+  The response returns fresh Solana compute-unit price quantiles and an x402
+  settlement receipt.
+</Info>
+
 ## 5. User claims the wallet
 
 Send the claim URL to the user. They can claim anytime — the agent keeps working in the meantime.
